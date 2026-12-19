@@ -220,6 +220,7 @@ nav ul a:hover{color:var(--ink)}
 .p .k{display:block;margin-top:18px;font:500 11px Jost;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .p h3{font-size:clamp(21px,2vw,25px);font-weight:400;margin:6px 0 4px}
 .p .pr{font:400 19px "Cormorant Garamond",serif;color:var(--soft)}
+.p .olc{display:inline-block;margin-top:6px;padding:8px 4px;font:500 11px Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--wine2);border-bottom:1px solid var(--wine2);line-height:1.2}
 </style>
 <section class="band" id="koleksiyon">
   <div class="wrap">
@@ -607,7 +608,7 @@ const tl=v=>v.toLocaleString('tr-TR')+' ₺';
 const price=x=>x.p?tl(x.p):'Fiyat için yazın';
 const msg=x=>`Merhaba, ${x.n} hakkında bilgi almak istiyorum.`;
 const grid=document.getElementById('grid');
-const draw=c=>{grid.innerHTML=P.filter(x=>!c||x.c===c).map(x=>`<button class="p" data-q="${esc(x.id)}"><figure><img loading="lazy" src="img/${esc(x.id)}.webp" alt="${esc(x.n)}">${x.new?'<span class="lbl">Yeni koleksiyon</span>':x.t?`<span class="lbl">${esc(x.t)}</span>`:''}<span class="look">İncele</span></figure><span class="k">${esc(x.c)}</span><h3>${esc(x.n)}</h3><span class="pr">${esc(price(x))}</span></button>`).join('')};
+const draw=c=>{grid.innerHTML=P.filter(x=>!c||x.c===c).map(x=>`<button class="p" data-q="${esc(x.id)}"><figure><img loading="lazy" src="img/${esc(x.id)}.webp" alt="${esc(x.n)}">${x.new?'<span class="lbl">Yeni koleksiyon</span>':x.t?`<span class="lbl">${esc(x.t)}</span>`:''}<span class="look">İncele</span></figure><span class="k">${esc(x.c)}</span><h3>${esc(x.n)}</h3><span class="pr">${esc(price(x))}</span>${x.c==='Yüzük'?'<span class="olc" data-olcu>Yüzük ölçünü bul →</span>':''}</button>`).join('')};
 draw('');
 const tabs=document.getElementById('tabs');
 const setTab=c=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));draw(c)};
@@ -630,7 +631,7 @@ const open=id=>{const x=byId[id];if(!x)return;
  document.getElementById('qb').className=x.s?'btn line':'btn solid';
  document.getElementById('qolcu').style.display=x.c==='Yüzük'?'block':'none';
  try{qd.showModal()}catch(e){qd.setAttribute('open','')}};
-document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){e.preventDefault();open(q.dataset.q)}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-olcu]')){e.preventDefault();document.getElementById('olcu').scrollIntoView();return}const q=e.target.closest('[data-q]');if(q){e.preventDefault();open(q.dataset.q)}});
 document.getElementById('qx').addEventListener('click',()=>qd.close());
 document.getElementById('qolcu').addEventListener('click',()=>qd.close());
 qd.addEventListener('click',e=>{if(e.target===qd)qd.close()});

@@ -74,7 +74,7 @@ nav ul a:hover{color:var(--ink)}
     <a class="logo" href="#top" aria-label="Lune Rouge ana sayfa"><img class="ll" src="img/logo-dark.png" alt="lune rouge Jewelry Atelier by Özlem Aydın"><img class="ld" src="img/logo-light.png" alt=""></a>
     <ul>
       <li><a href="#atolye">Atölye</a></li>
-      <li><a href="#sss">Sorular</a></li>
+      <li><a href="#olcu">Yüzük ölçüsü</a></li>
       <li><a href="#iletisim">İletişim</a></li>
     </ul>
     <a class="wa-i" data-wa="Merhaba, Lune Rouge takıları hakkında bilgi almak istiyorum." href="#iletisim" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></a>
@@ -82,7 +82,7 @@ nav ul a:hover{color:var(--ink)}
 </nav>
 <div class="drawer" id="drawer" aria-hidden="true">
   <button class="x" id="dx" aria-label="Menüyü kapat">×</button>
-  <a href="#koleksiyon">Koleksiyon</a><a href="#hediye">Hediye seçkisi</a><a href="#ozel">Kişiye özel</a><a href="#atolye">Atölye</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a>
+  <a href="#koleksiyon">Koleksiyon</a><a href="#hediye">Hediye seçkisi</a><a href="#olcu">Yüzük ölçüsü</a><a href="#ozel">Kişiye özel</a><a href="#atolye">Atölye</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a>
 </div>
 
 <style>
@@ -283,6 +283,96 @@ nav ul a:hover{color:var(--ink)}
   </div>
 </section>
 
+
+<style>
+.olcu{background:var(--satin)}
+.olcu .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+.olcu .lead{color:var(--soft);margin:22px 0 24px;max-width:30em}
+.olcu ul.tips2{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.olcu ul.tips2 li{padding-left:22px;position:relative;color:var(--soft);font-size:15px}
+.olcu ul.tips2 li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg)}
+.tool{background:#fbf6ee;border:1px solid var(--line);border-top:2px solid var(--wine)}
+.ttabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.ttabs button{min-height:52px;border:0;background:none;color:var(--soft);font:500 11px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent;padding:0 6px}
+.ttabs button[aria-selected=true]{color:var(--wine2);border-bottom-color:var(--wine2)}
+.pane{padding:clamp(20px,3vw,32px)}
+.pane[hidden]{display:none}
+.pane p{margin:0 0 16px;color:var(--soft);font-size:15px}
+.pane label{display:block;font:500 11px Jost;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.num{display:flex;align-items:center;border:1px solid var(--line);background:#fff;max-width:280px}
+.num button{width:48px;height:52px;border:0;background:none;font:300 24px Jost;color:var(--wine2);cursor:pointer}
+.num input{flex:1;width:0;height:52px;border:0;text-align:center;font:400 24px "Cormorant Garamond",serif;color:var(--ink);background:none}
+.num span{padding-right:14px;color:var(--soft);font-size:14px}
+input[type=range]{width:100%;accent-color:#6e1527;height:32px}
+.card{margin:6px 0 10px;height:54px;border:1.5px solid var(--wine2);border-radius:6px;background:repeating-linear-gradient(135deg,#6e152710 0 6px,transparent 6px 12px);display:flex;align-items:center;justify-content:center;color:var(--wine2);font-size:13px;max-width:100%}
+.ringstage{min-height:110px;padding:14px 0;display:flex;align-items:center;justify-content:center}
+.ringc{border-radius:50%;border:2px solid var(--wine2);box-shadow:0 0 0 1px #fff inset;background:#6e152708}
+.res{margin-top:22px;padding:22px;background:var(--wine);color:var(--cream);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:center}
+.res .big{grid-row:span 2;font:300 64px/1 "Cormorant Garamond",serif;color:#fbefe0}
+.res .lbl2{font:500 11px Jost;letter-spacing:.18em;text-transform:uppercase;color:#e6c992}
+.res .det{font-size:15px;color:#e5cbbd}
+.res .btn{grid-column:1/-1;margin-top:12px;background:#f7ead9;color:var(--wine)}
+.res .btn:hover{background:#fff}
+.chart{margin-top:18px}
+.chart summary{font:400 20px "Cormorant Garamond",serif;min-height:52px;border-top:1px solid var(--line)}
+.chart table{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+.chart th{font:500 11px Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:10px 4px;border-bottom:1px solid var(--line)}
+.chart td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.chart tr.on td{background:#6e152714;color:var(--wine2);font-weight:500}
+@media(max-width:860px){.olcu .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band olcu" id="olcu">
+  <div class="wrap">
+    <div>
+      <p class="eye">Yüzük ölçüsü</p>
+      <h2>Yüzük ölçünüzü birlikte bulalım</h2>
+      <div class="orn"><i></i></div>
+      <p class="lead">Üç kolay yoldan birini seçin: parmağınızı bir iple ölçün, sevdiğiniz bir yüzüğün iç çapını girin ya da yüzüğünüzü doğrudan ekranda ölçün. Türkiye'de kullanılan numaranız anında çıkar.</p>
+      <ul class="tips2">
+        <li>Ölçümü gün içinde, parmaklarınız ne çok soğuk ne çok sıcakken yapın.</li>
+        <li>İpi sıkmadan ama boşluk bırakmadan, parmağın tabanına sarın.</li>
+        <li>Eklemi geniş parmaklarda yüzüğün eklemden de geçebilmesi gerekir.</li>
+        <li>İki ölçü arasında kaldıysanız büyük olanı seçin.</li>
+      </ul>
+    </div>
+    <div class="tool">
+      <div class="ttabs" role="tablist">
+        <button role="tab" id="tb-ip" aria-selected="true" data-p="p-ip">İp ile</button>
+        <button role="tab" id="tb-yz" aria-selected="false" data-p="p-yz">Yüzükten</button>
+        <button role="tab" id="tb-ek" aria-selected="false" data-p="p-ek">Ekranda</button>
+      </div>
+      <div class="pane" id="p-ip">
+        <p>Parmağınıza ince bir ip ya da kâğıt şerit sarın, birleştiği yeri işaretleyin ve cetvelle uzunluğunu ölçün.</p>
+        <label for="in-cev">Parmak çevresi</label>
+        <div class="num"><button type="button" data-step="-1" data-for="in-cev" aria-label="Azalt">−</button><input id="in-cev" type="number" inputmode="decimal" min="40" max="80" step="0.5" value="54"><span>mm</span><button type="button" data-step="1" data-for="in-cev" aria-label="Artır">+</button></div>
+      </div>
+      <div class="pane" id="p-yz" hidden>
+        <p>Parmağınıza tam oturan bir yüzüğün iç kısmını, kenardan kenara cetvelle ölçün.</p>
+        <label for="in-cap">Yüzüğün iç çapı</label>
+        <div class="num"><button type="button" data-step="-0.1" data-for="in-cap" aria-label="Azalt">−</button><input id="in-cap" type="number" inputmode="decimal" min="13" max="25" step="0.1" value="17.2"><span>mm</span><button type="button" data-step="0.1" data-for="in-cap" aria-label="Artır">+</button></div>
+      </div>
+      <div class="pane" id="p-ek" hidden>
+        <p><b style="font-weight:500;color:var(--ink)">1.</b> Bir banka kartını ekrana yatay tutun ve kaydırıcıyla kutuyu kartın genişliğine eşitleyin.</p>
+        <div class="card" id="card">Banka kartı genişliği</div>
+        <input type="range" id="rg-kart" min="150" max="600" step="1" value="323" aria-label="Kart genişliği">
+        <p style="margin-top:14px"><b style="font-weight:500;color:var(--ink)">2.</b> Yüzüğünüzü ekrana koyun ve daireyi yüzüğün iç kenarına oturtun.</p>
+        <div class="ringstage"><div class="ringc" id="ringc"></div></div>
+        <input type="range" id="rg-hal" min="13" max="25" step="0.1" value="17.2" aria-label="Yüzük iç çapı">
+      </div>
+      <div class="pane" style="padding-top:0">
+        <div class="res" aria-live="polite">
+          <span class="big" id="r-no">14</span>
+          <span class="lbl2">Türkiye yüzük numaranız</span>
+          <span class="det" id="r-det">Çevre 54 mm · İç çap 17,2 mm · ABD 7</span>
+          <a class="btn" id="r-wa" href="#iletisim" target="_blank" rel="noopener">Bu ölçüyle WhatsApp'tan sor</a>
+        </div>
+        <details class="chart"><summary>Tüm ölçü tablosu</summary>
+          <table><thead><tr><th>Numara</th><th>Çevre (mm)</th><th>İç çap (mm)</th><th>ABD</th></tr></thead><tbody id="tbl"></tbody></table>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
 <style>
 .ozel{background:#fbf6ee;color:var(--ink);position:relative;overflow:hidden;border-block:1px solid var(--line)}
 .ozel .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,96px);align-items:center}
@@ -387,7 +477,7 @@ details p{margin:0 0 20px;color:var(--soft);max-width:40em}
     <div>
       <details open><summary>Nasıl sipariş verebilirim?</summary><p>Beğendiğiniz parçaya dokunun ve "Kartla satın al" ile Shopier'in güvenli ödeme sayfasında kartınızla ödeyin. Dilerseniz "WhatsApp'tan sipariş ver" butonuyla ürün adı hazır yazılı bir mesaj da gönderebilirsiniz.</p></details>
       <details><summary>Kargo ücretli mi?</summary><p>Hayır, siparişleriniz ücretsiz kargoyla gönderilir.</p></details>
-      <details><summary>Yüzük ölçümü bilmiyorum, ne yapmalıyım?</summary><p>WhatsApp'tan yazın; ölçünüzü nasıl bulacağınızı birlikte adım adım çıkaralım.</p></details>
+      <details><summary>Yüzük ölçümü bilmiyorum, ne yapmalıyım?</summary><p><a href="#olcu" style="color:var(--wine2)">Yüzük ölçüsü</a> bölümünden ip, mevcut bir yüzük ya da ekran ile numaranızı birkaç saniyede bulabilirsiniz. Emin olamazsanız WhatsApp'tan yazın, birlikte bakalım.</p></details>
       <details><summary>Kişiye özel tasarım yaptırabilir miyim?</summary><p>Evet. Fikrinizi, isteğiniz taşı ya da bir fotoğrafı paylaşın; tasarım size onaylatıldıktan sonra üretime geçilir.</p></details>
       <details><summary>Hediye olarak gönderebilir miyim?</summary><p>Elbette. Siparişinizi verirken hediye olduğunu ve alıcının adresini yazmanız yeterli.</p></details>
     </div>
@@ -447,7 +537,7 @@ footer nav a{text-decoration:none;font:500 11px Jost;letter-spacing:.2em;text-tr
 <footer>
   <img src="img/logo-light.png" alt="lune rouge Jewelry Atelier by Özlem Aydın">
   <div class="orn" style="justify-content:center;color:#a67c3d"><i></i></div>
-  <nav><a href="#koleksiyon">Koleksiyon</a><a href="#hediye">Hediye</a><a href="#ozel">Kişiye özel</a><a href="#atolye">Atölye</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a></nav>
+  <nav><a href="#koleksiyon">Koleksiyon</a><a href="#hediye">Hediye</a><a href="#olcu">Yüzük ölçüsü</a><a href="#ozel">Kişiye özel</a><a href="#atolye">Atölye</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a></nav>
   <div>© 2026 Lune Rouge · Özlem Aydın</div>
 </footer>
 
@@ -482,6 +572,7 @@ dialog::backdrop{background:#1b0a0ecc;backdrop-filter:blur(4px)}
       <div class="pr" id="qp"></div>
       <a class="btn solid" id="qs" href="#koleksiyon" target="_blank" rel="noopener">Kartla satın al</a>
       <a class="btn line" id="qb" href="#iletisim" target="_blank" rel="noopener" style="margin-top:10px">WhatsApp'tan sipariş ver</a>
+      <a href="#olcu" id="qolcu" style="display:none;margin-top:14px;color:var(--wine2);font-size:15px">Yüzük ölçünüzü bilmiyor musunuz? Ölçünüzü bulun →</a>
       <p class="sm" id="qnote">Ölçü, taş ya da maden değişikliği için WhatsApp'tan yazmanız yeterli.</p>
     </div>
   </div>
@@ -537,9 +628,11 @@ const open=id=>{const x=byId[id];if(!x)return;
  document.getElementById('qb').href=wa(msg(x));
  const qs=document.getElementById('qs');qs.style.display=x.s?'':'none';if(x.s)qs.href=SH+x.s;
  document.getElementById('qb').className=x.s?'btn line':'btn solid';
+ document.getElementById('qolcu').style.display=x.c==='Yüzük'?'block':'none';
  try{qd.showModal()}catch(e){qd.setAttribute('open','')}};
 document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){e.preventDefault();open(q.dataset.q)}});
 document.getElementById('qx').addEventListener('click',()=>qd.close());
+document.getElementById('qolcu').addEventListener('click',()=>qd.close());
 qd.addEventListener('click',e=>{if(e.target===qd)qd.close()});
 
 const dr=document.getElementById('drawer');
@@ -549,6 +642,33 @@ document.getElementById('dx').addEventListener('click',()=>tog(false));
 dr.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
 
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+
+{
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v.toLocaleString('tr-TR',{maximumFractionDigits:d,minimumFractionDigits:0});
+const us=c=>Math.round(((c-36.5)/2.55)*4)/4;
+const usTxt=u=>{if(u<3||u>14)return '–';const w=Math.floor(u),f=u-w;return (w||'')+(f==.25?'¼':f==.5?'½':f==.75?'¾':'')};
+let mode='p-ip',pxmm=3.775;
+try{const v=parseFloat(localStorage.getItem('lr-pxmm'));if(v>1&&v<10){pxmm=v;$('rg-kart').value=Math.round(v*85.6)}}catch(e){}
+const circ=()=>{if(mode==='p-ip')return parseFloat($('in-cev').value)||0;if(mode==='p-yz')return (parseFloat($('in-cap').value)||0)*Math.PI;return (parseFloat($('rg-hal').value)||0)*Math.PI};
+const upd=()=>{
+ const c=circ(),no=Math.round(c-40),d=c/Math.PI;
+ const ok=c>=44&&c<=76;
+ $('r-no').textContent=ok?no:'–';
+ $('r-det').textContent=ok?`Çevre ${fmt(c)} mm · İç çap ${fmt(d)} mm · ABD ${usTxt(us(c))}`:'Lütfen 44–76 mm arasında bir çevre girin.';
+ $('r-wa').href=wa(ok?`Merhaba, yüzük ölçümü buldum: ${no} numara (çevre ${fmt(c)} mm). Bu ölçüde yüzük almak istiyorum.`:'Merhaba, yüzük ölçümü bulmak için yardım almak istiyorum.');
+ document.querySelectorAll('#tbl tr').forEach(r=>r.classList.toggle('on',ok&&+r.dataset.n===no));
+};
+$('tbl').innerHTML=Array.from({length:17},(_,i)=>i+8).map(n=>{const c=n+40;return `<tr data-n="${n}"><td>${n}</td><td>${c}</td><td>${fmt(c/Math.PI)}</td><td>${usTxt(us(c))}</td></tr>`}).join('');
+const fitKart=()=>{const r=$('rg-kart'),m=Math.max(200,Math.min(600,($('card').parentElement.clientWidth||600)));r.max=m;if(+r.value>m)r.value=m};
+const drawScreen=()=>{fitKart();const w=+$('rg-kart').value;$('card').style.width=w+'px';pxmm=w/85.6;try{localStorage.setItem('lr-pxmm',pxmm)}catch(e){}const d=+$('rg-hal').value*pxmm;const r=$('ringc');r.style.width=r.style.height=Math.min(d,190)+'px'};
+$('rg-kart').addEventListener('input',()=>{drawScreen();upd()});
+$('rg-hal').addEventListener('input',()=>{drawScreen();upd()});
+['in-cev','in-cap'].forEach(id=>$(id).addEventListener('input',upd));
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.for);const v=(parseFloat(i.value)||0)+parseFloat(b.dataset.step);i.value=Math.round(Math.min(+i.max,Math.max(+i.min,v))*10)/10;upd()}));
+document.querySelectorAll('.ttabs button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.p;document.querySelectorAll('.ttabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['p-ip','p-yz','p-ek'].forEach(p=>$(p).hidden=p!==mode);if(mode==='p-ek')drawScreen();upd()}));
+drawScreen();upd();
+}
 }
 </script>
 </body>

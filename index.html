@@ -646,7 +646,7 @@ document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.tar
 {
 const $=id=>document.getElementById(id);
 const fmt=(v,d=1)=>v.toLocaleString('tr-TR',{maximumFractionDigits:d,minimumFractionDigits:0});
-const us=c=>Math.round(((c-36.5)/2.55)*4)/4;
+const us=c=>Math.round(((c-36.5)/2.55)*2)/2;
 const usTxt=u=>{if(u<3||u>14)return '–';const w=Math.floor(u),f=u-w;return (w||'')+(f==.25?'¼':f==.5?'½':f==.75?'¾':'')};
 let mode='p-ip',pxmm=3.775;
 try{const v=parseFloat(localStorage.getItem('lr-pxmm'));if(v>1&&v<10){pxmm=v;$('rg-kart').value=Math.round(v*85.6)}}catch(e){}
